@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="mconnect_cron_watchdog_email_alert_template" label="Cron Watchdog: Cron Problem" file="cron_watchdog_alert.html" type="text" module="Mconnect_CronWatchdog" area="adminhtml"/>
+    <template id="mconnect_cron_watchdog_email_recovery_template" label="Cron Watchdog: Cron Recovered" file="cron_watchdog_recovery.html" type="text" module="Mconnect_CronWatchdog" area="adminhtml"/>
+</config>

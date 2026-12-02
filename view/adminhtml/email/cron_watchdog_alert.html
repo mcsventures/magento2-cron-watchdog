@@ -1,0 +1,26 @@
+<!--@subject {{trans "Magento cron is not running on %store_url" store_url=$store_url}} @-->
+<!--@vars {
+"var store_url":"Store URL",
+"var reasons":"Problems found",
+"var last_run":"Last cron run",
+"var since":"Problem first seen",
+"var checked_at":"Checked at",
+"var stuck":"Stuck jobs",
+"var backlog":"Pending backlog",
+"var errors":"Errors in last 24 hours"
+} @-->
+{{trans "Cron Watchdog found a problem with Magento cron on %store_url." store_url=$store_url}}
+
+{{var reasons}}
+
+{{trans "Last cron run: %last_run" last_run=$last_run}}
+{{trans "Problem first seen: %since" since=$since}}
+{{trans "Checked at: %checked_at" checked_at=$checked_at}}
+{{trans "Stuck jobs: %stuck" stuck=$stuck}}
+{{trans "Pending backlog: %backlog" backlog=$backlog}}
+{{trans "Errors in last 24 hours: %errors" errors=$errors}}
+
+{{trans "While cron is down, order emails, indexers, sitemaps and currency rates are not updated."}}
+{{trans "Check the server crontab with: crontab -l (as the Magento file owner). Run bin/magento mconnect:cron:check to see the current status."}}
+
+{{trans "You will get one more email when cron is healthy again."}}

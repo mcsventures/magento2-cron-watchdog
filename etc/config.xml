@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_cron_watchdog>
+            <general>
+                <enabled>1</enabled>
+                <check_interval_minutes>15</check_interval_minutes>
+            </general>
+            <rules>
+                <max_minutes_since_last_run>30</max_minutes_since_last_run>
+                <stuck_minutes>60</stuck_minutes>
+                <backlog_threshold>100</backlog_threshold>
+                <alert_on_errors>0</alert_on_errors>
+            </rules>
+            <email>
+                <enabled>1</enabled>
+                <recipients></recipients>
+                <sender>general</sender>
+                <alert_template>mconnect_cron_watchdog_email_alert_template</alert_template>
+                <recovery_template>mconnect_cron_watchdog_email_recovery_template</recovery_template>
+            </email>
+            <notice>
+                <enabled>1</enabled>
+            </notice>
+        </mconnect_cron_watchdog>
+    </default>
+</config>

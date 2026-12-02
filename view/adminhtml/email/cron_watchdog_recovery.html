@@ -1,0 +1,14 @@
+<!--@subject {{trans "Magento cron is running again on %store_url" store_url=$store_url}} @-->
+<!--@vars {
+"var store_url":"Store URL",
+"var last_run":"Last cron run",
+"var since":"Problem first seen",
+"var checked_at":"Checked at"
+} @-->
+{{trans "Magento cron is healthy again on %store_url." store_url=$store_url}}
+
+{{trans "Problem first seen: %since" since=$since}}
+{{trans "Last cron run: %last_run" last_run=$last_run}}
+{{trans "Checked at: %checked_at" checked_at=$checked_at}}
+
+{{trans "Most jobs catch up on the next runs. Check that indexers are valid (bin/magento indexer:status) and that recent orders got their emails."}}

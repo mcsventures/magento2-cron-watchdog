@@ -127,6 +127,8 @@ The module stores its state in one row of the `flag` table (`flag_code = 'mconne
 
 M-Connect Media builds and maintains Magento 2 stores. If cron, indexers or emails keep failing on your server, our team can find the cause and set up monitoring. See our [Magento support services](https://www.mconnectmedia.com/magento-support-services), our [Magento code audit](https://www.mconnectmedia.com/magento-code-audit), or [contact us](https://www.mconnectmedia.com/contact).
 
+If one custom job keeps failing, our [Magento module development](https://www.mconnectmedia.com/magento-module-development) team can rewrite it.
+
 ## More free extensions from M-Connect Media
 
 - Payflow Guard: [GitHub](https://github.com/mcsventures/magento2-payflow-guard), [product page](https://www.mconnectmedia.com/magento-2-payflow-guard.html)

@@ -78,6 +78,34 @@ With "Enabled" set to No, the module does nothing on page requests, shows no not
 | PHP | 7.4 or later (any version your Magento release supports) |
 | Modules | `Magento_Cron`, `Magento_AdminNotification`, `Magento_Email`, `Magento_Store` |
 
+<!-- mcm-screenshots:start -->
+## Video guide
+
+[![Cron Watchdog for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
+## Screenshots
+
+![Cron Watchdog for Magento 2: Warning in the admin when cron stops](docs/admin-notice.png)
+*Warning in the admin when cron stops* While cron is down, every admin page carries this system message with the time of the last cron run and the pending backlog, so whoever signs in sees the problem.
+
+![Cron Watchdog for Magento 2: The same check from the command line](docs/cron-check-cli.png)
+*The same check from the command line* bin/magento mconnect:cron:check prints the cron status and exits with code 1 when cron is unhealthy, so an uptime monitor or a server script can raise the alarm too.
+
+![Cron Watchdog for Magento 2: One email when cron stops](docs/alert-email.png)
+*One email when cron stops* The first check that finds a problem sends one email listing what is wrong and when cron last ran. You do not get a new email on every check while the problem lasts.
+
+![Cron Watchdog for Magento 2: One email when cron runs again](docs/recovery-email.png)
+*One email when cron runs again* When cron starts running again you get a second email, with a reminder to check indexers and recent order emails that may have been delayed.
+
+![Cron Watchdog for Magento 2: Settings](docs/settings.png)
+*Settings* Set how often the check runs, how many minutes without a cron run counts as a problem, when a job counts as stuck, the backlog limit, and who gets the emails.
+
+![Cron Watchdog for Magento 2, step by step](docs/flow.gif)
+
+<!-- mcm-screenshots:end -->
+
 ## Install with Composer
 
 ```bash

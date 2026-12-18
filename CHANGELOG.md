@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1 (2026-12-18)
+- The admin notice ID is now built with SHA-256 instead of md5(). No change in behavior.
+
 ## 1.0.0 (2026-12-06)
 - First release.
 - Cron health check that reads `cron_schedule` in one aggregate query: last run time, stuck "running" jobs, pending backlog, and error or missed jobs in the last 24 hours.

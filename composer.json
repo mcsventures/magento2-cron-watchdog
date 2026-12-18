@@ -3,7 +3,7 @@
     "description": "Detects when Magento 2 cron stops running, shows an admin notice and emails the store owner. Includes a CLI health check for monitoring.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "cron", "monitoring", "alert"],
     "homepage": "https://www.mconnectmedia.com",
     "require": {

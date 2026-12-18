@@ -75,14 +75,10 @@ class CronUnhealthy implements MessageInterface
     public function getIdentity()
     {
         if (!$this->config->isEnabled() || !$this->config->isNoticeEnabled()) {
-            // md5() here is not for cryptographic use.
-            // phpcs:ignore Magento2.Security.InsecureFunction
-            return md5('mconnect_cron_watchdog');
+            return hash('sha256', 'mconnect_cron_watchdog');
         }
         $state = $this->getState();
-        // md5() here is not for cryptographic use.
-        // phpcs:ignore Magento2.Security.InsecureFunction
-        return md5('mconnect_cron_watchdog' . (string)($state['since'] ?? ''));
+        return hash('sha256', 'mconnect_cron_watchdog' . (string)($state['since'] ?? ''));
     }
 
     /**

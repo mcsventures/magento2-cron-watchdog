@@ -19,8 +19,8 @@ Nobody sees it until a customer asks why no order email arrived, or prices on th
   - jobs still `pending` more than 30 minutes after their scheduled time,
   - jobs with status `error` or `missed` in the last 24 hours.
 - Runs that check from normal storefront and admin page requests, at most once per check interval (15 minutes by default). It hooks into the `controller_front_send_response_before` event. On all other requests it does one config read and one cache read. The cache key is saved before the check starts, so parallel requests do not all run it.
-- Adds `bin/magento mconnect:cron:check`. It prints the status and exits with code 1 when cron is unhealthy, so you can call it from a system cron job or a monitoring tool.
-- Shows an admin system message while cron is unhealthy, for example "Magento cron has not run since 2026-12-06 08:15:00 UTC", with a link to the settings.
+- Adds `bin/magento mconnect:cron:check`. It prints the status and exits with code 1 when cron is unhealthy, so you can call it from a system cron job or a monitoring tool. It also updates the incident state and can send the email, like the web check. Add `--no-record` to only print the status.
+- Shows an admin system message, to admins whose role may open the Cron Watchdog settings, while cron is unhealthy, for example "Magento cron has not run since 2026-12-06 08:15:00 UTC", with a link to the settings.
 - Sends one email when cron goes from healthy to unhealthy and one email when it recovers. The incident state is kept in Magento's `flag` table, so you get one email per incident, not one every 15 minutes.
 - Writes problems, recoveries, sent emails and any error from the check to `var/log/cron_watchdog.log`. An error in the check never breaks a page.
 
@@ -37,7 +37,7 @@ If `cron_schedule` is empty, cron has never run, and the module reports "No cron
 | Backlog | The number of jobs still `pending` 30 minutes after their scheduled time is equal to or above "Backlog Threshold" |
 | Errors | "Treat Job Errors as Unhealthy" is Yes and at least one job ended as `error` or `missed` in the last 24 hours |
 
-Set a number to 0 to turn that rule off. The error count is always printed by the CLI, even when the errors rule is off.
+Set a number to 0 to turn that rule off. A store where no job has ever run is always reported as unhealthy. The error count is always printed by the CLI, even when the errors rule is off.
 
 ## What it does not do
 
@@ -88,7 +88,7 @@ Click the image to watch the video guide (MP4).
 ## Screenshots
 
 ![Cron Watchdog for Magento 2: Warning in the admin when cron stops](docs/admin-notice.png)
-*Warning in the admin when cron stops* While cron is down, every admin page carries this system message with the time of the last cron run and the pending backlog, so whoever signs in sees the problem.
+*Warning in the admin when cron stops* While cron is down, every admin page carries this system message with the time of the last cron run and the pending backlog, so an admin whose role may open the module's settings sees the problem at sign-in.
 
 ![Cron Watchdog for Magento 2: The same check from the command line](docs/cron-check-cli.png)
 *The same check from the command line* bin/magento mconnect:cron:check prints the cron status and exits with code 1 when cron is unhealthy, so an uptime monitor or a server script can raise the alarm too.
